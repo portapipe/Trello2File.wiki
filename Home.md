@@ -17,7 +17,7 @@ var url = "http://yourserver.com/trello2file.php?file=fileName";
 ##JSONP
 ### Trouble with ionic/cordova/monaca/cross-domain?
 For security reason some rules are changed in the last years. Now we can't make simple calls in few lines without have to fight against the cross-domain error, BUT there is a way to make it works! JSONP!
-You can include <script> stuff, right? Well JSONP acts like a javascript file, so it's ok for your scripts. How it works? Your JSON string will be closed into a function (our callback passed in the url) and return a real javascript function call. It's simpler than it looks. Let's see:
+You can include `<script>` stuff, right? Well JSONP acts like a javascript file, so it's ok for your scripts. How it works? Your JSON string will be closed into a function (our callback passed in the url) and return a real javascript function call. It's simpler than it looks. Let's see:
 ```js
 var url = "http://yourserver.com/trello2file.php?file=fileName&callback=sayHiInConsoleWithData";
 var sayHiInConsoleWithData = function(data){
@@ -26,5 +26,23 @@ var sayHiInConsoleWithData = function(data){
 }
 ```
 
-### With AngularJS
+### With jQuery
+The '?' as callback is needed for jQuery to threat the file as a JSONP file:
+```js
+$.getJSON("http://yourserver.com/trello2file.php?file=Menu&callback=?",
+{
+  format: "json"
+},
+function(data) {
+    console.log(data);
+});
+```
 
+### With AngularJS
+Using the built-in $http tool (don't forget to add it to your controller!)
+```js
+$http.jsonp('http://yourserver.com/trello2file.php?file=Menu&callback=JSON_CALLBACK').success(function(data){
+    $scope.menu = data;
+    console.log(data)
+});
+```
